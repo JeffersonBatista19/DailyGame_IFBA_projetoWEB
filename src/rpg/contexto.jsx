@@ -13,12 +13,19 @@ export function AppProvider({ children }) {
   const [dia, setDia] = useState(null);
   const [cenarios, setCenarios] = useState([]);
   const [aviso, setAviso] = useState(null);
+  // Projeto: comemoração visual (confete) ao concluir uma missão
+  const [festa, setFesta] = useState(null);
   const temporizador = useRef();
 
   const avisar = useCallback((texto, ruim = false) => {
     setAviso({ texto, ruim });
     clearTimeout(temporizador.current);
     temporizador.current = setTimeout(() => setAviso(null), 3800);
+  }, []);
+
+  const comemorar = useCallback((subiuDeNivel = false) => {
+    setFesta({ id: Date.now(), nivel: subiuDeNivel });
+    setTimeout(() => setFesta(null), 2400);
   }, []);
 
   const sair = useCallback(() => {
@@ -67,7 +74,7 @@ export function AppProvider({ children }) {
   };
 
   const valor = {
-    perfil, carregando, dia, setDia, cenarios, aviso,
+    perfil, carregando, dia, setDia, cenarios, aviso, festa, comemorar,
     avisar, entrar, cadastrar, sair: encerrar, recarregarPerfil, recarregarDia,
   };
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

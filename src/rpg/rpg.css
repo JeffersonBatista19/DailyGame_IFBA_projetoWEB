@@ -118,3 +118,140 @@
 .rpg .cal-item.concluida { text-decoration: line-through; opacity: .6; }
 @media (max-width: 600px) { .rpg .cal-dia { min-height: 56px; } .rpg .cal-item { display: none; } .rpg .cal-ponto { display: inline-block !important; } }
 .rpg .cal-ponto { display: none; width: 6px; height: 6px; border-radius: 50%; background: var(--destaque); }
+
+
+/* =====================================================================
+   Design v2 — painel de vidro, texto maior, cabeçalho e abas melhores,
+   cartões de missão, chefe animado e comemoração.
+   Projeto: fica no fim do arquivo e sobrescreve o que for preciso.
+   ===================================================================== */
+
+.rpg { font-size: 17px; line-height: 1.5; font-family: 'Segoe UI Variable', 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; }
+.rpg small, .rpg .suave { font-size: 14px; }
+.rpg h2 { font-size: 20px; margin: 22px 0 10px; letter-spacing: .2px; }
+
+/* painel de vidro: a foto de fundo aparece através dele */
+.rpg .tela {
+  background: color-mix(in srgb, var(--fundo) 58%, transparent);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .5);
+  padding: 20px;
+}
+.rpg .bloco { background: color-mix(in srgb, var(--bloco) 80%, transparent); border-color: rgba(255, 255, 255, .1); }
+
+/* cabeçalho do personagem */
+.rpg .topo { gap: 16px; }
+.rpg .avatar { flex: none; border-radius: 50%; }
+.rpg .avatar.com-anel {
+  padding: 4px;
+  background: conic-gradient(var(--destaque) var(--prog), rgba(255, 255, 255, .14) 0);
+}
+.rpg .avatar .foto { width: 72px; height: 72px; border: 0; }
+.rpg .avatar .foto.grande { width: 128px; height: 128px; border: 3px solid var(--destaque); }
+.rpg .nome-personagem { font-size: 22px; font-weight: 700; }
+.rpg .nivel {
+  font-size: 13px; font-weight: 600; margin-left: 6px; padding: 2px 10px; border-radius: 99px;
+  background: color-mix(in srgb, var(--destaque) 35%, transparent); color: #fff;
+}
+.rpg .barra.grossa { height: 12px; margin: 8px 0 4px; }
+.rpg .barra.grossa i { background: linear-gradient(90deg, var(--destaque), color-mix(in srgb, var(--destaque) 55%, #fff)); }
+.rpg .linha.pequena { gap: 4px; }
+.rpg .moedas { color: var(--ouro); font-weight: 600; }
+
+/* abas com ícones */
+.rpg nav.abas { gap: 6px; border-bottom: 0; margin: 16px 0 6px; }
+.rpg nav.abas a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px;
+  border-bottom: 0; background: rgba(255, 255, 255, .05); transition: background .15s;
+}
+.rpg nav.abas a:hover { background: rgba(255, 255, 255, .12); }
+.rpg nav.abas a.active { background: var(--destaque); color: #fff; font-weight: 600; }
+.rpg nav.abas .ico { font-size: 18px; }
+
+/* cartões de missão */
+.rpg .missao { padding: 14px 16px; }
+.rpg .missao-titulo { font-size: 18px; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rpg .selo {
+  font-size: 11px; font-weight: 800; letter-spacing: .8px; padding: 2px 8px; border-radius: 6px;
+  background: var(--ouro); color: #3a2a00;
+}
+.rpg .missao.main { border-left: 5px solid var(--ouro); box-shadow: 0 0 22px rgba(242, 193, 78, .12); }
+.rpg .missao.concluida { opacity: .75; }
+.rpg button.grande { padding: 10px 18px; font-weight: 600; font-size: 16px; }
+.rpg button.principal { transition: transform .1s, filter .15s; }
+.rpg button.principal:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.rpg .progresso-passos { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.rpg .progresso-passos .barra { flex: 1; margin: 0; }
+
+/* chefe da semana */
+.rpg .chefe-emoji { font-size: 72px; line-height: 1.1; animation: flutuar 3s ease-in-out infinite; }
+.rpg .barra.chefe { height: 20px; border-radius: 12px; margin: 8px 0; box-shadow: 0 0 18px rgba(224, 96, 126, .35); }
+.rpg .barra.chefe i { background: linear-gradient(90deg, #ff5d7e, #c93a60); animation: golpe .7s ease-out; }
+
+/* comemoração (confete feito só com CSS) */
+.rpg .festa { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.rpg .festa span {
+  position: absolute; top: -20px; left: var(--x); width: 9px; height: 14px; border-radius: 2px;
+  background: hsl(calc(var(--c) * 80 + 20), 90%, 62%); animation: cair 2.2s ease-in var(--d) forwards;
+}
+.rpg .festa-nivel {
+  position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 34px; font-weight: 800; color: #fff; padding: 12px 28px; border-radius: 16px;
+  background: color-mix(in srgb, var(--destaque) 80%, #000); box-shadow: 0 0 40px var(--destaque);
+  animation: surgir 2.2s ease-out forwards;
+}
+.rpg .aviso { font-size: 16px; padding: 12px 20px; box-shadow: 0 8px 28px rgba(0, 0, 0, .4); }
+
+/* tela de entrada */
+.rpg .entrada { position: relative; z-index: 1; padding: 0 12px; }
+.rpg .entrada h1 { font-size: 32px; text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+.rpg .entrada > p { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.rpg .entrada form.bloco {
+  background: color-mix(in srgb, var(--fundo) 62%, transparent);
+  backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  padding: 20px; border-radius: 16px; box-shadow: 0 12px 48px rgba(0, 0, 0, .5);
+}
+
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes golpe { 0% { filter: brightness(2.2); transform: scaleX(1.03); } 100% { filter: none; transform: none; } }
+@keyframes cair { to { transform: translateY(105vh) rotate(540deg); opacity: .9; } }
+@keyframes surgir { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* celular: abas viram uma barra fixa embaixo */
+@media (max-width: 700px) {
+  .rpg { font-size: 16px; }
+  .rpg .tela { margin: 8px; padding: 14px; padding-bottom: 96px; }
+  .rpg .avatar .foto { width: 56px; height: 56px; }
+  .rpg .nome-personagem { font-size: 19px; }
+  .rpg nav.abas {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; gap: 0; justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); flex-wrap: nowrap; overflow-x: auto;
+    background: color-mix(in srgb, var(--fundo) 88%, transparent);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid rgba(255, 255, 255, .12);
+  }
+  .rpg nav.abas a { flex-direction: column; gap: 0; padding: 4px 8px; border-radius: 10px; background: none; font-size: 11px; min-width: 56px; }
+  .rpg nav.abas a.active { background: color-mix(in srgb, var(--destaque) 35%, transparent); }
+  .rpg nav.abas .ico { font-size: 22px; }
+  .rpg .missao-titulo { font-size: 17px; }
+  .rpg .aviso { bottom: 84px; }
+}
+
+/* quem prefere menos movimento não vê as animações */
+@media (prefers-reduced-motion: reduce) {
+  .rpg *, .rpg *::before, .rpg *::after { animation: none !important; transition: none !important; }
+}
+
+/* painel um pouco mais largo para caberem todas as abas numa linha */
+.rpg .tela { max-width: 880px; }
+.rpg .tela.larga { max-width: 1000px; }
+.rpg nav.abas a { padding: 8px 12px; }
+
+/* celular: sem desfoque no painel, senão a barra de abas "fixa" fica presa dentro dele */
+@media (max-width: 700px) {
+  .rpg .tela {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: color-mix(in srgb, var(--fundo) 84%, transparent);
+  }
+}
