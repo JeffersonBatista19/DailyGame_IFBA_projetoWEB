@@ -1,0 +1,120 @@
+/* rpg.css — visual do aplicativo (tema de RPG, sem punição).
+   Projeto: tudo fica dentro de .rpg para não misturar com as páginas de treino (.pagina-atividades). */
+
+.rpg {
+  --fundo: #14121f; --bloco: #1f1c30; --borda: #322e4a; --texto: #eceaf6; --suave: #a5a1bd;
+  --destaque: #8b6cff; --ouro: #f2c14e; --ok: #4fc28b; --erro: #ff7a8a;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 system-ui, 'Segoe UI', sans-serif;
+}
+.rpg.modo-calmo    { --destaque: #4f9d8f; --fundo: #101b1c; --bloco: #182628; --borda: #2a3e40; }
+.rpg.modo-descanso { --destaque: #6f8fc9; --fundo: #0f1522; --bloco: #182033; --borda: #29344d; }
+.rpg * { box-sizing: border-box; }
+.rpg a { color: var(--destaque); }
+.rpg h1, .rpg h2, .rpg h3, .rpg p { color: inherit; text-align: left; margin: 0; }
+.rpg h2 { font-size: 17px; margin: 18px 0 8px; }
+.rpg small, .rpg .suave { color: var(--suave); font-size: 13px; }
+
+.rpg .rpg-fundo { position: fixed; inset: 0; z-index: 0; background: center bottom / cover no-repeat; }
+.rpg .tela {
+  position: relative; z-index: 1; max-width: 760px; margin: 16px auto; padding: 16px; border-radius: 16px;
+  background: color-mix(in srgb, var(--fundo) 93%, transparent);
+}
+.rpg .tela.larga { max-width: 1000px; }
+
+/* cabeçalho do personagem */
+.rpg .topo { display: flex; gap: 12px; align-items: center; }
+.rpg .foto {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 28px;
+  flex: none; overflow: hidden; background: var(--borda); border: 2px solid var(--destaque);
+}
+.rpg .foto img { width: 100%; height: 100%; object-fit: cover; }
+.rpg .foto.grande { width: 128px; height: 128px; font-size: 56px; }
+.rpg .info { flex: 1; min-width: 0; }
+.rpg .barra { height: 8px; background: var(--borda); border-radius: 8px; overflow: hidden; margin: 3px 0; }
+.rpg .barra i { display: block; height: 100%; background: var(--destaque); transition: width .3s; }
+.rpg .barra.chefe { height: 14px; }
+.rpg .barra.chefe i { background: #e0607e; }
+
+.rpg nav.abas { display: flex; gap: 2px; margin: 14px 0; border-bottom: 1px solid var(--borda); flex-wrap: wrap; }
+.rpg nav.abas a {
+  padding: 8px 10px; color: var(--suave); text-decoration: none; border-bottom: 3px solid transparent;
+}
+.rpg nav.abas a.active { color: var(--texto); border-color: var(--destaque); }
+
+/* botões e campos */
+.rpg button, .rpg input, .rpg select, .rpg textarea {
+  font: inherit; color: var(--texto); background: var(--bloco); border: 1px solid var(--borda);
+  border-radius: 8px; padding: 7px 12px;
+}
+.rpg button { cursor: pointer; }
+.rpg button:hover:not(:disabled) { border-color: var(--destaque); }
+.rpg button:disabled { opacity: .45; cursor: default; }
+.rpg button.principal { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.rpg button.perigo { border-color: var(--erro); color: var(--erro); }
+.rpg input[type="file"] { padding: 5px; width: 100%; }
+.rpg input, .rpg select, .rpg textarea { max-width: 100%; }
+.rpg .form { display: grid; gap: 8px; }
+.rpg .form label { display: grid; gap: 3px; }
+
+/* blocos */
+.rpg .bloco { background: var(--bloco); border: 1px solid var(--borda); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+.rpg .bloco.main { border-left: 4px solid var(--ouro); }
+.rpg .linha { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.rpg .acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.rpg .centro { text-align: center; }
+.rpg .emoji { font-size: 40px; line-height: 1.2; }
+.rpg .modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.rpg .modos button.ativo { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.rpg .opcoes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rpg .opcoes button.ativo { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.rpg .passos { list-style: none; margin: 8px 0 0; padding: 0; }
+.rpg .passos li { padding: 3px 0; display: flex; gap: 8px; align-items: center; }
+.rpg .feito { text-decoration: line-through; color: var(--suave); }
+
+.rpg .erro { color: var(--erro); font-size: 14px; }
+.rpg .aviso {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50;
+  background: var(--ok); color: #08130d; padding: 10px 16px; border-radius: 10px; font-weight: 600;
+  max-width: 90%; text-align: center;
+}
+.rpg .aviso.ruim { background: var(--erro); color: #2a0509; }
+
+/* tabelas do admin */
+.rpg .tabela-rolagem { overflow-x: auto; }
+.rpg table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rpg th, .rpg td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.rpg th { color: var(--suave); font-weight: 600; }
+.rpg .etiqueta { padding: 2px 8px; border-radius: 99px; font-size: 12px; background: var(--borda); }
+.rpg .etiqueta.ok { background: #1d4a38; color: #8be5bb; }
+.rpg .etiqueta.ruim { background: #4a1d27; color: #ff9aa8; }
+.rpg .etiqueta.admin { background: #3b2f6b; color: #c9bcff; }
+.rpg .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.rpg .numero b { display: block; font-size: 28px; }
+
+/* entrada */
+.rpg .entrada { max-width: 420px; margin: 8vh auto; }
+.rpg .entrada h1 { text-align: center; font-size: 26px; }
+
+/* calendário */
+.rpg .cal-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.rpg .cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.rpg .cal-dia-semana { text-align: center; color: var(--suave); font-size: 12px; padding: 4px 0; }
+.rpg .cal-dia {
+  min-height: 78px; padding: 4px; border-radius: 8px; border: 1px solid var(--borda); background: var(--bloco);
+  text-align: left; display: flex; flex-direction: column; gap: 2px; overflow: hidden; cursor: pointer;
+}
+.rpg .cal-dia.fora { opacity: .35; }
+.rpg .cal-dia.hoje { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque) inset; }
+.rpg .cal-dia.escolhido { background: color-mix(in srgb, var(--destaque) 22%, var(--bloco)); }
+.rpg .cal-dia .num { font-size: 12px; color: var(--suave); }
+.rpg .cal-item {
+  font-size: 11px; line-height: 1.2; padding: 1px 4px; border-radius: 4px; background: var(--borda);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rpg .cal-item.main { background: color-mix(in srgb, var(--ouro) 35%, var(--borda)); }
+.rpg .cal-item.concluida { text-decoration: line-through; opacity: .6; }
+@media (max-width: 600px) { .rpg .cal-dia { min-height: 56px; } .rpg .cal-item { display: none; } .rpg .cal-ponto { display: inline-block !important; } }
+.rpg .cal-ponto { display: none; width: 6px; height: 6px; border-radius: 50%; background: var(--destaque); }
