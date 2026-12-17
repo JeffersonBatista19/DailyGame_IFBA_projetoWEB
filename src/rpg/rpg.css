@@ -255,3 +255,48 @@
     background: color-mix(in srgb, var(--fundo) 84%, transparent);
   }
 }
+
+
+/* =====================================================================
+   Tela de entrada: vitrine à esquerda e formulário em vidro à direita
+   ===================================================================== */
+.rpg .entrada {
+  position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; min-height: 100vh; padding: 24px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+}
+.rpg .vitrine { color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .75); }
+.rpg .vitrine .logo { font-size: 64px; line-height: 1; margin-bottom: 4px; }
+.rpg .vitrine h1 { font-size: 54px; line-height: 1.05; margin: 0; text-align: left; letter-spacing: -.5px; }
+.rpg .vitrine .slogan { font-size: 21px; margin: 10px 0 22px; opacity: .95; }
+.rpg .destaques { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rpg .destaques li {
+  display: flex; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 14px;
+  background: rgba(15, 13, 28, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .12); text-shadow: none;
+}
+.rpg .destaques .icone { font-size: 28px; }
+.rpg .destaques small { color: #cfcbe6; }
+
+.rpg .cartao-entrada {
+  display: grid; gap: 12px; padding: 24px; border-radius: 20px;
+  background: color-mix(in srgb, var(--fundo) 66%, transparent);
+  backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 16px 60px rgba(0, 0, 0, .55);
+}
+.rpg .cartao-entrada label { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+.rpg .cartao-entrada input { padding: 12px 14px; font-size: 16px; border-radius: 10px; }
+.rpg .cartao-entrada input:focus { outline: 2px solid var(--destaque); border-color: var(--destaque); }
+.rpg .cartao-entrada button.principal { padding: 13px; font-size: 17px; margin-top: 4px; }
+.rpg .alternar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.rpg .alternar button { border: 0; background: transparent; padding: 9px; border-radius: 9px; font-weight: 600; color: var(--suave); }
+.rpg .alternar button.ativo { background: var(--destaque); color: #fff; }
+
+@media (max-width: 800px) {
+  .rpg .entrada { grid-template-columns: 1fr; gap: 18px; padding: 18px 14px 28px; min-height: auto; align-content: start; }
+  .rpg .vitrine { text-align: center; }
+  .rpg .vitrine .logo { font-size: 48px; }
+  .rpg .vitrine h1 { font-size: 38px; text-align: center; }
+  .rpg .vitrine .slogan { font-size: 17px; margin-bottom: 14px; }
+  .rpg .destaques li { padding: 9px 12px; text-align: left; }
+  .rpg .destaques .icone { font-size: 22px; }
+}
