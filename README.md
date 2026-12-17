@@ -1,6 +1,6 @@
-# PRG04 — Projeto React: Rotina RPG (front-end) — DalyGame
+# PRG04 — Projeto React: Rotina RPG (front-end) — DailyGame
 
-Site de gamificação de rotina **sem punição**: a pessoa só ganha. Feito em **React** e ligado à API Spring Boot do repositório [DalyGame_IFBA_projetoWEB-backend](https://github.com/JeffersonBatista19/DalyGame_IFBA_projetoWEB-backend).
+Site de gamificação de rotina **sem punição**: a pessoa só ganha. Feito em **React** e ligado à API Spring Boot do repositório [DailyGame_IFBA_projetoWEB-backend](https://github.com/JeffersonBatista19/DailyGame_IFBA_projetoWEB-backend).
 
 ## Telas
 
