@@ -13,7 +13,7 @@ const EXPLICACAO = {
 };
 
 export default function Hoje() {
-  const { dia, setDia, recarregarPerfil, avisar } = useApp();
+  const { dia, setDia, recarregarPerfil, avisar, comemorar } = useApp();
   const [missoes, setMissoes] = useState(null);
   const [chefe, setChefe] = useState(null);
   const hoje = hojeISO();
@@ -63,6 +63,7 @@ export default function Hoje() {
   const concluir = (id) => agir(async () => {
     const r = await api.post(`/missoes/${id}/concluir`);
     avisar(`+${r.xpGanho} XP. ${r.mensagem || 'Mais uma!'}`);
+    comemorar(r.subiuDeNivel);
   });
   const desfazer = (id) => agir(() => api.post(`/missoes/${id}/desfazer`));
   const passo = (id) => agir(async () => {
@@ -159,10 +160,10 @@ function CartaoChefe({ chefe, onEnfrentar, onPersonalizar }) {
 
   return (
     <div className="bloco centro">
-      <div className="emoji">{fim && vida === 0 ? '💥' : '👾'}</div>
+      <div className="emoji chefe-emoji" key={vida}>{fim && vida === 0 ? "💥" : "👾"}</div>
       <small>Chefe da semana</small><br />
       <b>{chefe.nome}</b>
-      <div className="barra chefe" role="progressbar" aria-label="Vida do chefe" aria-valuenow={vida}><i style={{ width: `${vida}%` }} /></div>
+      <div className="barra chefe" role="progressbar" aria-label="Vida do chefe" aria-valuenow={vida}><i key={vida} style={{ width: `${vida}%` }} /></div>
       <small>{status}</small><br />
       {!fim && (
         <button className="principal" disabled={!chefe.dano} onClick={onEnfrentar} style={{ marginTop: 6 }}>
