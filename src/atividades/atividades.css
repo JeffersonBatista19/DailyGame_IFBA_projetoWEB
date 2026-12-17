@@ -15,50 +15,50 @@
    Os @media (min-width) abaixo só ACRESCENTAM ajustes para telas maiores.
    ===================================================================== */
 
-body {
+.pagina-atividades {
   background-color: var(--cor-fundo);
   font-family: 'Roboto', sans-serif;
 }
 
-h1 {
+.pagina-atividades h1 {
   color: var(--cor-texto-claro);
   text-align: center;
   margin-top: 30px;
   font-size: 1.6rem; /* menor no celular */
 }
 
-p {
+.pagina-atividades p {
   color: var(--cor-texto-claro);
   text-align: center;
   margin-top: 20px;
 }
 
-h2 {
+.pagina-atividades h2 {
   color: var(--cor-texto-claro);
   text-align: center;
   margin-top: 30px;
 }
 
-h3 {
+.pagina-atividades h3 {
   color: var(--cor-texto-claro);
   margin-top: 20px;
 }
 
-a {
+.pagina-atividades a {
   color: var(--cor-enfrentar);
   text-decoration: none;
 }
 
 /* ---- Tags semânticas ---- */
 
-header {
+.pagina-atividades header {
   text-align: center;
   padding-bottom: 20px;
   border-bottom: 2px solid var(--cor-principal);
 }
 
 /* Menu: coluna no celular (Mobile First) */
-nav#menu ul {
+.pagina-atividades nav#menu ul {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,45 +69,45 @@ nav#menu ul {
   margin-top: 15px;
 }
 
-nav#menu a {
+.pagina-atividades nav#menu a {
   color: var(--cor-descanso);
   font-weight: bold;
   padding: 8px 12px;
   border-radius: 6px;
 }
 
-nav#menu a:hover {
+.pagina-atividades nav#menu a:hover {
   background-color: var(--cor-principal);
 }
 
-img, picture, iframe {
+.pagina-atividades img, .pagina-atividades picture, .pagina-atividades iframe {
   max-width: 100%;
   height: auto;
 }
 
-main {
+.pagina-atividades main {
   width: 100%;
   margin: 0 auto;
   padding: 0 20px 40px;
   box-sizing: border-box;
 }
 
-section {
+.pagina-atividades section {
   margin-top: 30px;
 }
 
 /* Tema do .card do Bootstrap */
-.card {
+.pagina-atividades .card {
   background-color: var(--cor-principal);
   border: none;
 }
 
-.card-title, .card-text {
+.pagina-atividades .card-title, .pagina-atividades .card-text {
   color: var(--cor-texto-claro);
   text-align: left;
 }
 
-aside {
+.pagina-atividades aside {
   display: block;
   background-color: var(--cor-fundo);
   border: 2px dashed var(--cor-descanso);
@@ -117,12 +117,12 @@ aside {
   margin-top: 30px;
 }
 
-aside p {
+.pagina-atividades aside p {
   text-align: left;
   margin: 0;
 }
 
-footer {
+.pagina-atividades footer {
   text-align: center;
   padding: 20px;
   margin-top: 40px;
@@ -132,7 +132,7 @@ footer {
 }
 
 /* Botão de Login no header */
-.btn-login {
+.pagina-atividades .btn-login {
   display: inline-block;
   margin-top: 15px;
   padding: 8px 20px;
@@ -145,14 +145,14 @@ footer {
 }
 
 /* Formulário de Login */
-#form-login {
+.pagina-atividades #form-login {
   width: 100%;
   max-width: 350px;
   margin: 0 auto;
 }
 
 /* Tabela do Admin */
-#tabela-usuarios {
+.pagina-atividades #tabela-usuarios {
   min-width: 500px;
 }
 
@@ -160,18 +160,18 @@ footer {
    BREAKPOINT 1 — TABLET (a partir de 601px)
    ===================================================================== */
 @media (min-width: 601px) {
-  h1 {
+  .pagina-atividades h1 {
     font-size: 2rem;
   }
 
   /* Menu passa a ficar em linha */
-  nav#menu ul {
+  .pagina-atividades nav#menu ul {
     flex-direction: row;
     justify-content: center;
     gap: 20px;
   }
 
-  main {
+  .pagina-atividades main {
     max-width: 700px;
   }
 }
@@ -180,7 +180,7 @@ footer {
    BREAKPOINT 2 — DESKTOP (a partir de 1025px)
    ===================================================================== */
 @media (min-width: 1025px) {
-  main {
+  .pagina-atividades main {
     max-width: 900px;
   }
 }

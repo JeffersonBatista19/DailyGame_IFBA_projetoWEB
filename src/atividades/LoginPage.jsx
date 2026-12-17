@@ -20,9 +20,9 @@
 
 import { useState } from 'react';          // importa o hook useState do React
 import { useNavigate } from 'react-router-dom'; // hook para navegar entre rotas
-import '../index.css';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import './atividades.css'; // Projeto: estilos antigos, agora isolados em .pagina-atividades
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 function LoginPage() {
   // --- ESTADOS (useState) ---
@@ -75,14 +75,14 @@ function LoginPage() {
 
     // Se as duas validações passaram, redireciona para o painel
     if (valido) {
-      navigate('/admin'); // substitui window.location.href = 'admin.html'
+      navigate('/atividades/admin'); // Projeto: as páginas de treino ficam em /atividades // substitui window.location.href = 'admin.html'
     }
   }
 
   // --- JSX RETORNADO ---
 
   return (
-    <>
+    <div className="pagina-atividades">
       <Navbar paginaAtual="login" />
 
       <main>
@@ -151,7 +151,7 @@ function LoginPage() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

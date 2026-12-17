@@ -27,19 +27,23 @@ function Navbar({ paginaAtual }) {
             Com Link, o React troca só o conteúdo — mais rápido (SPA).
           */}
           <li>
-            <Link to="/" className={paginaAtual === 'home' ? 'ativo' : ''}>
+            <Link to="/atividades" className={paginaAtual === 'home' ? 'ativo' : ''}>
               Início
             </Link>
           </li>
           <li>
-            <Link to="/login" className={paginaAtual === 'login' ? 'ativo' : ''}>
+            <Link to="/atividades/login" className={paginaAtual === 'login' ? 'ativo' : ''}>
               Login
             </Link>
           </li>
           <li>
-            <Link to="/admin" className={paginaAtual === 'admin' ? 'ativo' : ''}>
+            <Link to="/atividades/admin" className={paginaAtual === 'admin' ? 'ativo' : ''}>
               Admin
             </Link>
+          </li>
+          <li>
+            {/* Projeto: volta para o aplicativo */}
+            <Link to="/">← Voltar ao app</Link>
           </li>
         </ul>
       </nav>

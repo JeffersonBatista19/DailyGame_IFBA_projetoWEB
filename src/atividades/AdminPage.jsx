@@ -22,9 +22,9 @@
 //     Percorre o array `usuarios` e renderiza uma <tr> para cada item.
 
 import { useState } from 'react';
-import '../index.css';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import './atividades.css'; // Projeto: estilos antigos, agora isolados em .pagina-atividades
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 // Dados iniciais dos usuários (mesmo conteúdo do admin.html original)
 // Ficam FORA do componente porque não mudam — são só os dados iniciais
@@ -68,7 +68,7 @@ function AdminPage() {
   // --- JSX RETORNADO ---
 
   return (
-    <>
+    <div className="pagina-atividades">
       <Navbar paginaAtual="admin" />
 
       <main>
@@ -136,7 +136,7 @@ function AdminPage() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 

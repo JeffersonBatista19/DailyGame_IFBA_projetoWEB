@@ -6,10 +6,10 @@
 //   - Props passadas para componentes filhos
 //   - Link do React Router substituindo <a href="...">
 
-import '../index.css';           // importa os estilos globais
-import Navbar from '../components/Navbar';
-import CardAtividade from '../components/CardAtividade';
-import Footer from '../components/Footer';
+import './atividades.css'; // Projeto: estilos antigos, agora isolados em .pagina-atividades
+import Navbar from './components/Navbar';
+import CardAtividade from './components/CardAtividade';
+import Footer from './components/Footer';
 import { Link } from 'react-router-dom';
 
 function HomePage() {
@@ -40,7 +40,7 @@ function HomePage() {
 
   return (
     // Fragment (<>) agrupa sem adicionar elemento extra no DOM (Aula 16)
-    <>
+    <div className="pagina-atividades">
       {/*
         Navbar recebe a prop `paginaAtual="home"` para saber qual link destacar.
         Props são passadas como atributos JSX.
@@ -50,7 +50,7 @@ function HomePage() {
       <main>
         {/* Botão de Login — Link interno do React Router */}
         <div style={{ textAlign: 'center' }}>
-          <Link to="/login" className="btn-login">Login</Link>
+          <Link to="/atividades/login" className="btn-login">Login</Link>
         </div>
 
         <section id="sobre">
@@ -86,7 +86,7 @@ function HomePage() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 
