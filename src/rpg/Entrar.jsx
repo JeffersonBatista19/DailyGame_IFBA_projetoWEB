@@ -1,6 +1,6 @@
 // Entrar.jsx — tela de login e de cadastro.
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useApp } from './contexto';
 
@@ -13,6 +13,8 @@ export default function Entrar() {
   const [confirmacao, setConfirmacao] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
+  // Projeto: a tela de entrada sorteia um dos cenários para ficar atrás do formulário
+  const fundo = useMemo(() => ['fliperama', 'floresta-outono', 'dunas', 'pinheiros-mar'][Math.floor(Math.random() * 4)], []);
 
   if (perfil) return <Navigate to="/" replace />;
 
@@ -36,6 +38,7 @@ export default function Entrar() {
 
   return (
     <div className="rpg">
+      <div className="rpg-fundo" style={{ backgroundImage: `url(/cenarios/${fundo}.jpg)` }} />
       <div className="entrada">
         <h1>🧙 Rotina RPG</h1>
         <p className="suave" style={{ textAlign: 'center', margin: '4px 0 16px' }}>
